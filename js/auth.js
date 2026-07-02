@@ -1,5 +1,3 @@
-// Redireciona para o login se não houver sessão ativa, ou para o dashboard
-// se um usuário já logado tentar acessar as telas de login/cadastro
 function verificarAutenticacao() {
     const token = localStorage.getItem('quantum_token');
     const path = window.location.pathname;
@@ -13,7 +11,6 @@ function verificarAutenticacao() {
     }
 }
 
-// Valida o login contra a conta admin fixa ou contra as contas criadas em cadastro.html
 function handleLogin(event) {
     event.preventDefault();
 
@@ -34,7 +31,6 @@ function handleLogin(event) {
     window.location.href = 'dashboard.html';
 }
 
-// Registra uma nova conta de usuário, impedindo nomes duplicados ou reservados
 function handleCadastro(event) {
     event.preventDefault();
 
@@ -59,7 +55,6 @@ function handleCadastro(event) {
     window.location.href = 'index.html';
 }
 
-// Encerra a sessão, limpando o token e o usuário ativo para não travar o próximo login
 function fazerLogout() {
     localStorage.removeItem('quantum_token');
     localStorage.removeItem('quantum_conta_ativa');

@@ -1,7 +1,5 @@
-// Saldo inicial para qualquer conta nova que ainda não tenha operado
 const SALDO_INICIAL_CONTA_NOVA = 0;
 
-// Descobre qual conta está logada (definida pelo auth.js no momento do login)
 function obterContaAtiva() {
     const contaSalva = localStorage.getItem('quantum_conta_ativa');
     return contaSalva ? contaSalva.trim().toLowerCase() : 'admin';
@@ -18,7 +16,6 @@ document.addEventListener('DOMContentLoaded', () => {
     restaurarEstadoSidebar();
 });
 
-// Lê o saldo salvo de uma conta, ou o valor padrão informado se ela ainda não tiver saldo salvo
 function obterSaldoSalvo(conta, saldoPadraoContaNova) {
     const valorSalvo = localStorage.getItem(`quantum_saldo_${conta}`);
     return valorSalvo !== null ? parseFloat(valorSalvo) : saldoPadraoContaNova;
@@ -64,7 +61,6 @@ function alternarBotoes(modoAtivo) {
     }
 }
 
-// Calcula o Valor Futuro do aporte informado e soma ao saldo acumulado da conta ativa
 function calcVF() {
     alternarBotoes('VF');
 
@@ -99,7 +95,6 @@ function calcVF() {
         `<strong>Saldo Total Acumulado (Somado): ${formatar(saldo)}</strong>`;
 }
 
-// Calcula o Valor Presente necessário hoje para atingir a meta informada
 function calcVP() {
     alternarBotoes('VP');
 
@@ -127,7 +122,6 @@ function calcVP() {
         `<strong>VP Mapeado = ${formatar(valorPresente)}</strong>`;
 }
 
-// Estima o preço de um imóvel pelo bairro e quanto tempo falta para o saldo atual cobri-lo
 function calcImovel() {
     const tamanhoM2 = parseFloat(document.getElementById('m2').value) || 0;
     const bairro = document.getElementById('bairro').value;
@@ -183,7 +177,6 @@ function toggleSidebar() {
     localStorage.setItem('sidebar_aberta', sidebar.classList.contains('expanded'));
 }
 
-// Reaplica o estado (aberta/fechada) que a barra lateral tinha antes de trocar de página
 function restaurarEstadoSidebar() {
     const sidebar = document.getElementById('mainSidebar');
     if (!sidebar) return;
@@ -192,7 +185,6 @@ function restaurarEstadoSidebar() {
     sidebar.classList.toggle('expanded', estavaAberta);
 }
 
-// Chamada ao carregar qualquer página: recarrega o saldo e o extrato da conta atualmente logada
 function mudarContaAtiva() {
     const conta = obterContaAtiva();
     const contaJaTinhaSaldo = localStorage.getItem(`quantum_saldo_${conta}`) !== null;
@@ -206,7 +198,6 @@ function mudarContaAtiva() {
     renderizarHistoricoExtrato();
 }
 
-// Processa um saque: valida a trava de segurança e o saldo disponível, depois debita e registra o extrato
 function sacar() {
     const conta = obterContaAtiva();
     let saldoAtual = parseFloat(localStorage.getItem(`quantum_saldo_${conta}`));
@@ -236,7 +227,6 @@ function sacar() {
     mudarContaAtiva();
 }
 
-// Adiciona um novo saque ao início do histórico de extratos da conta
 function registrarExtrato(conta, valorResgatado, saldoRestante) {
     const novoRegistro = {
         id: Math.floor(100000 + Math.random() * 900000),
