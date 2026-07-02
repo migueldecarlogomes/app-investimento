@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Asset — Liquidação</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app-body">
+    <script src="js/auth.js"></script>
+
+    <div class="layout-wrapper">
+        <aside id="mainSidebar" class="sidebar">
+            <button onclick="toggleSidebar()" class="sidebar-toggle" title="Alternar Menu">☰</button>
+
+            <div class="brand-badge mb-8 px-2">
+                <div class="badge-dot"></div>
+                <span class="brand-title font-bold text-white tracking-wider">QUANTUM ASSET</span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-link"><span>📊</span> <span class="nav-text">Visão Geral</span></a>
+                <a href="simulador.html" class="nav-link"><span>📈</span> <span class="nav-text">Simulador Ativos</span></a>
+                <a href="imoveis.html" class="nav-link"><span>🏠</span> <span class="nav-text">Módulo Imóveis</span></a>
+                <a href="saques.html" class="nav-link active"><span>🔒</span> <span class="nav-text">Saques & Extratos</span></a>
+            </nav>
+
+            <div class="pt-6 border-t border-slate-800 mt-auto">
+                <button onclick="fazerLogout()" class="w-full text-left nav-link text-rose-400 hover:bg-rose-950/20">
+                    <span>🚪</span> <span class="nav-text">Encerrar Sessão</span>
+                </button>
+            </div>
+        </aside>
+
+        <div class="main-content">
+            <header class="app-header">
+                <div>
+                    <h1 class="header-title">Liquidação / Saque</h1>
+                    <p class="header-subtitle">Dedução de caixa direto do montante de Valor Futuro simulado.</p>
+                </div>
+                <div class="balance-card">
+                    <div class="balance-icon">$</div>
+                    <div>
+                        <span class="balance-label">Saldo em Cache (VF)</span>
+                        <span id="txtSaldo" class="balance-val">R$ 0,00</span>
+                    </div>
+                </div>
+            </header>
+
+            <main class="max-w-3xl mt-8 flex flex-col gap-6">
+
+                <div class="card">
+                    <div class="card-header">
+                        <span>🔒</span> Executar Ordem de Retirada
+                    </div>
+                    <div class="card-body">
+                        <div>
+                            <label class="input-lbl">Valor do Resgate Líquido</label>
+                            <input type="number" id="valSaque" placeholder="R$ 0,00" class="input-field">
+                        </div>
+                        
+                        <div class="lock-box">
+                            <input type="checkbox" id="checkCarencia" class="lock-checkbox">
+                            <label for="checkCarencia" class="lock-label">Ativar Trava de Segurança (Carência Ativa)</label>
+                        </div>
+
+                        <button onclick="sacar()" class="btn-red mt-2 w-full">
+                            Liquidar e Imprimir Extrato
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header justify-between flex items-center">
+                        <div class="flex items-center gap-2">
+                            <span>📋</span> Histórico de Extratos / Liquidações
+                        </div>
+                        <button onclick="limparHistoricoExtrato()" class="text-xs bg-rose-950/40 text-rose-400 hover:bg-rose-900/60 px-3 py-1 rounded-md border border-rose-900/50 transition">
+                            🗑️ Limpar Histórico
+                        </button>
+                    </div>
+                    
+                    <div id="historicoExtratos" class="flex flex-col gap-4 max-h-[500px] overflow-y-auto pr-2">
+                        <p class="text-xs text-slate-500 italic text-center py-4">Nenhum saque registrado nesta conta.</p>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

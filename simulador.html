@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Asset — Simulador de Ativos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app-body">
+    <script src="js/auth.js"></script>
+
+    <div class="layout-wrapper">
+        <aside id="mainSidebar" class="sidebar">
+            <button onclick="toggleSidebar()" class="sidebar-toggle" title="Alternar Menu">☰</button>
+
+            <div class="brand-badge mb-8 px-2">
+                <div class="badge-dot"></div>
+                <span class="brand-title font-bold text-white tracking-wider">QUANTUM ASSET</span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-link"><span>📊</span> <span class="nav-text">Visão Geral</span></a>
+                <a href="simulador.html" class="nav-link active"><span>📈</span> <span class="nav-text">Simulador Ativos</span></a>
+                <a href="imoveis.html" class="nav-link"><span>🏠</span> <span class="nav-text">Módulo Imóveis</span></a>
+                <a href="saques.html" class="nav-link"><span>🔒</span> <span class="nav-text">Saques & Extratos</span></a>
+            </nav>
+
+            <div class="pt-6 border-t border-slate-800 mt-auto">
+                <button onclick="fazerLogout()" class="w-full text-left nav-link text-rose-400 hover:bg-rose-950/20">
+                    <span>🚪</span> <span class="nav-text">Encerrar Sessão</span>
+                </button>
+            </div>
+        </aside>
+
+        <div class="main-content">
+            <header class="app-header">
+                <div>
+                    <h1 class="header-title">Simulador de Ativos</h1>
+                    <p class="header-subtitle">Cálculo de juros compostos ordinários e valor presente descontado.</p>
+                </div>
+                <div class="balance-card">
+                    <div class="balance-icon">$</div>
+                    <div>
+                        <span class="balance-label">Saldo em Cache (VF)</span>
+                        <span id="txtSaldo" class="balance-val">R$ 0,00</span>
+                    </div>
+                </div>
+            </header>
+
+            <main class="max-w-3xl mt-8">
+                <div class="card">
+                    <div class="card-header">
+                        <span>📈</span> <h2>Configuração de Cenário Financeiro</h2>
+                    </div>
+                    <div class="card-body">
+                        <div>
+                            <label class="input-lbl">Valor Inicial (PV)</label>
+                            <input type="number" id="ini" placeholder="R$ 0,00" class="input-field">
+                        </div>
+                        <div class="input-row">
+                            <div>
+                                <label class="input-lbl">Taxa Mensal (%)</label>
+                                <input type="number" id="taxa" step="0.1" placeholder="0,0%" class="input-field">
+                            </div>
+                            <div>
+                                <label class="input-lbl">Tempo (Meses)</label>
+                                <input type="number" id="meses" placeholder="0" class="input-field">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="input-lbl">Meta Financiamento (Para achar VP)</label>
+                            <input type="number" id="meta" placeholder="R$ 0,00" class="input-field">
+                        </div>
+
+                        <div class="btn-group">
+                            <button id="btnVF" onclick="calcVF()" class="btn-calc">Calcular VF</button>
+                            <button id="btnVP" onclick="calcVP()" class="btn-calc">Calcular VP</button>
+                        </div>
+
+                        <div id="resCalc" class="hidden box-res">
+                            <div>
+                                <p id="lblRes" class="res-title"></p>
+                                <p id="valRes" class="res-val"></p>
+                            </div>
+                            <div class="math-proof">
+                                <span>📜 MEMÓRIA DE CÁLCULO:</span>
+                                <p id="provaFin" class="proof-text"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

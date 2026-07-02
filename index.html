@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Asset — Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app-body flex items-center justify-center min-h-screen">
+
+    <div class="card w-full max-w-md mx-4 p-8">
+        <div class="text-center space-y-2">
+            <div class="brand-badge justify-center">
+                <div class="badge-dot"></div>
+                <span>Quantum v2.6</span>
+            </div>
+            <h1 class="text-2xl font-black tracking-tight text-white">Acessar Terminal</h1>
+            <p class="text-xs text-slate-400">Insira suas credenciais para validação de sessão.</p>
+        </div>
+
+        <form onsubmit="handleLogin(event)" class="card-body mt-6">
+            <div>
+                <label class="input-lbl">Usuário / ID</label>
+                <input type="text" id="user" required placeholder="admin" class="input-field">
+            </div>
+            <div>
+                <label class="input-lbl">Senha Criptografada</label>
+                <input type="password" id="pass" required placeholder="••••••••" class="input-field">
+            </div>
+            <button type="submit" class="btn-emerald mt-2">
+                Autenticar Conexão
+            </button>
+            
+            <div class="text-center mt-3">
+                <a href="cadastro.html" class="text-xs text-indigo-400 hover:text-indigo-300 font-semibold transition">
+                    Não tem uma conta? Cadastre-se aqui
+                </a>
+            </div>
+        </form>
+        
+        <p class="text-[10px] text-center text-slate-600 font-mono mt-4">🔒 Autenticação local criptografada via Session Token.</p>
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>

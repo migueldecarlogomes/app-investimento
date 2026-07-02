@@ -1,0 +1,598 @@
+/* ==========================================================================
+   1. VARIÁVEIS DE CORES E CONFIGURAÇÕES GLOBAIS
+   ========================================================================== */
+:root {
+    --bg-main: #020617;
+    --bg-card: rgba(15, 23, 42, 0.65);
+    --bg-input: #0f172a;
+    --border-color: rgba(51, 65, 85, 0.45);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --color-indigo: #6366f1;
+    --color-emerald: #10b981;
+    --color-red: #f43f5e;
+    --color-amber: #f59e0b;
+}
+
+/* Base Body */
+.app-body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    min-height: 100vh;
+    font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   2. ESTRUTURA DE LAYOUT COM SIDEBAR RETRÁTIL
+   ========================================================================== */
+.layout-wrapper {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+}
+
+@media (min-width: 1024px) {
+    .layout-wrapper {
+        flex-direction: row;
+    }
+}
+
+/* Sidebar Fina Base */
+.sidebar {
+    background-color: #090d16;
+    border-bottom: 1px solid #1e293b;
+    width: 100%;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    z-index: 50;
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (min-width: 1024px) {
+    .sidebar {
+        width: 4.5rem; /* Inicialmente compacta (apenas ícones visíveis) */
+        border-right: 1px solid #1e293b;
+        border-bottom: none;
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        overflow-x: hidden;
+    }
+    /* Quando a classe .expanded é injetada via JS */
+    .sidebar.expanded {
+        width: 16rem;
+    }
+}
+
+/* Controle de Visibilidade dos Textos Internos da Sidebar */
+.sidebar .nav-text, .sidebar .brand-title {
+    display: inline;
+}
+
+@media (min-width: 1024px) {
+    .sidebar .nav-text, .sidebar .brand-title {
+        display: none;
+        opacity: 0;
+        transition: opacity 0.2s ease;
+    }
+    .sidebar.expanded .nav-text {
+        display: inline;
+        opacity: 1;
+    }
+    .sidebar.expanded .brand-title {
+        display: block;
+        opacity: 1;
+    }
+}
+
+/* Botão do Hambúrguer (Toggle) */
+.sidebar-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 1.25rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    margin-bottom: 1.5rem;
+    align-self: flex-start;
+    transition: all 0.2s ease;
+}
+
+.sidebar-toggle:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: white;
+}
+
+@media (min-width: 1024px) {
+    .sidebar-toggle {
+        display: block;
+    }
+}
+
+/* Links de Navegação Lateral */
+.sidebar-nav {
+    display: flex;
+    flex-direction: row;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+@media (min-width: 1024px) {
+    .sidebar-nav {
+        flex-direction: column;
+        flex-wrap: nowrap;
+    }
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.75rem 0.875rem;
+    color: var(--text-secondary);
+    border-radius: 0.75rem;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    min-width: 3rem;
+}
+
+.nav-link span {
+    font-size: 1.15rem;
+    display: inline-block;
+    text-align: center;
+}
+
+.nav-link:hover, .nav-link.active {
+    background-color: rgba(30, 41, 59, 0.8);
+    color: #ffffff;
+}
+
+.nav-link.active {
+    background-color: rgba(99, 102, 241, 0.15);
+    color: #818cf8;
+    border: 1px solid rgba(99, 102, 241, 0.25);
+}
+
+/* Área de Conteúdo Adaptável da Direita */
+.main-content {
+    flex: 1;
+    padding: 2rem 1.5rem;
+    transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (min-width: 1024px) {
+    .main-content {
+        margin-left: 4.5rem;
+        padding: 2.5rem 3rem;
+    }
+    .layout-wrapper:has(.sidebar.expanded) .main-content {
+        margin-left: 16rem; /* Empurra o conteúdo se o menu expandir */
+    }
+}
+
+/* ==========================================================================
+   3. COMPONENTES DO TOPO (HEADER & BALANCE)
+   ========================================================================== */
+.app-header {
+    display: flex;
+    flex-direction: column;
+    border-bottom: 1px solid #1e293b;
+    padding-bottom: 2rem;
+    gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .app-header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+}
+
+.brand-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #818cf8;
+}
+
+.badge-dot {
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 9999px;
+    background-color: var(--color-indigo);
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.header-title {
+    font-size: 2rem;
+    font-weight: 900;
+    letter-spacing: -0.025em;
+    background: linear-gradient(to right, #ffffff, #e2e8f0, #94a3b8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.header-subtitle {
+    margin-top: 0.25rem;
+    font-size: 0.825rem;
+    color: var(--text-secondary);
+}
+
+/* Card do Balanço Superior */
+.balance-card {
+    background: linear-gradient(to bottom right, #0f172a, rgba(30, 27, 75, 0.25));
+    border: 1px solid var(--border-color);
+    border-radius: 1rem;
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+    min-width: 16rem;
+}
+
+.balance-icon {
+    padding: 0.625rem;
+    background-color: rgba(99, 102, 241, 0.1);
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    border-radius: 0.75rem;
+    color: #818cf8;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.balance-label {
+    display: block;
+    font-size: 0.625rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+.balance-val {
+    font-size: 1.375rem;
+    font-weight: 900;
+    color: #818cf8;
+    letter-spacing: -0.025em;
+}
+
+/* ==========================================================================
+   4. CARDS E FORMULÁRIOS
+   ========================================================================== */
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 1.25rem;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(4px);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    border-bottom: 1px solid rgba(51, 65, 85, 0.4);
+    padding-bottom: 0.875rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #e2e8f0;
+}
+
+.card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.input-lbl {
+    display: block;
+    font-size: 0.625rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    margin-bottom: 0.375rem;
+}
+
+.input-field {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.625rem 1rem;
+    background-color: var(--bg-input);
+    border: 1px solid #1e293b;
+    border-radius: 0.75rem;
+    color: var(--text-primary);
+    font-size: 0.875rem;
+    transition: all 0.2s ease;
+}
+
+.input-field:focus {
+    outline: none;
+    border-color: var(--color-indigo);
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+}
+
+.input-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+/* Botões utilitários */
+.btn-group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    padding-top: 0.5rem;
+}
+
+.btn-calc {
+    font-weight: 600;
+    padding: 0.625rem;
+    border-radius: 0.75rem;
+    font-size: 0.825rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background-color: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+}
+
+.btn-calc:hover {
+    background-color: #334155;
+    color: #ffffff;
+}
+
+.btn-emerald {
+    width: 100%;
+    background: linear-gradient(to right, #059669, #0d9488);
+    color: #ffffff;
+    font-weight: 700;
+    padding: 0.75rem;
+    border-radius: 0.875rem;
+    border: none;
+    cursor: pointer;
+    font-size: 0.875rem;
+    transition: all 0.2s ease;
+}
+
+.btn-emerald:hover {
+    background: linear-gradient(to right, #10b981, #14b8a6);
+}
+
+.btn-red {
+    width: 100%;
+    background: linear-gradient(to right, #e11d48, #dc2626);
+    color: #ffffff;
+    font-weight: 700;
+    padding: 0.75rem;
+    border-radius: 0.875rem;
+    border: none;
+    cursor: pointer;
+    font-size: 0.875rem;
+    transition: all 0.2s ease;
+}
+
+.btn-red:hover {
+    background: linear-gradient(to right, #f43f5e, #ef4444);
+}
+
+/* ==========================================================================
+   5. BLOCOS DE RESULTADOS DINÂMICOS
+   ========================================================================== */
+.box-res {
+    padding: 1rem;
+    border-radius: 1rem;
+    border: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.box-res-emerald {
+    padding: 1rem;
+    background-color: rgba(6, 78, 59, 0.1);
+    border-radius: 1rem;
+    border: 1px solid rgba(6, 78, 59, 0.3);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.res-title {
+    font-size: 0.625rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.res-title-emerald {
+    font-size: 0.625rem;
+    color: #34d399;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.res-val {
+    font-size: 1.75rem;
+    font-weight: 900;
+    letter-spacing: -0.025em;
+}
+
+.res-val-emerald {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: #a7f3d0;
+    letter-spacing: -0.025em;
+}
+
+/* Memórias de cálculo */
+.math-proof {
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(51, 65, 85, 0.3);
+    font-family: ui-monospace, SFMono-Regular, monospace;
+    font-size: 0.6875rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.proof-text {
+    background-color: rgba(2, 6, 23, 0.9);
+    padding: 0.875rem;
+    border-radius: 0.75rem;
+    border: 1px solid #1e293b;
+    color: #cbd5e1;
+    line-height: 1.6;
+}
+
+.bairro-info {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    font-style: italic;
+    border-left: 2px solid #065f46;
+    padding-left: 0.5rem;
+}
+
+.time-box {
+    padding: 0.75rem;
+    background-color: rgba(2, 6, 23, 0.8);
+    border-radius: 0.75rem;
+    border: 1px solid #1e293b;
+}
+
+.time-box-lbl {
+    font-size: 0.625rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.time-box-val {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--color-amber);
+    margin-top: 0.125rem;
+}
+
+/* Trava de segurança */
+.lock-box {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background-color: rgba(2, 6, 23, 0.5);
+    padding: 0.75rem;
+    border: 1px solid rgba(51, 65, 85, 0.4);
+    border-radius: 0.75rem;
+}
+
+.lock-checkbox {
+    width: 1rem;
+    height: 1rem;
+    border-radius: 0.25rem;
+    cursor: pointer;
+}
+
+.lock-label {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+    user-select: none;
+}
+
+/* ==========================================================================
+   6. CUPOM / EXTRATO DE SAQUES
+   ========================================================================== */
+.receipt-box {
+    padding: 1rem;
+    background-color: var(--bg-main);
+    border: 1px solid #1e293b;
+    border-radius: 1rem;
+    font-family: ui-monospace, monospace;
+    font-size: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+}
+
+.receipt-header {
+    text-align: center;
+    border-bottom: 1px solid rgba(51, 65, 85, 0.4);
+    padding-bottom: 0.5rem;
+    font-weight: 700;
+    color: var(--color-amber);
+}
+
+.receipt-row {
+    display: flex;
+    justify-content: space-between;
+}
+
+.receipt-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid #0f172a;
+}
+
+.receipt-total {
+    padding-top: 0.625rem;
+    border-top: 1px solid rgba(51, 65, 85, 0.6);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+}
+
+/* Estados dinâmicos de efeito Glow (injetados via JS) */
+.glow-blue {
+    background-color: rgba(15, 23, 42, 0.4);
+    border-color: rgba(99, 102, 241, 0.4);
+}
+
+.glow-blue .res-title { color: #818cf8; }
+.glow-blue .res-val { color: #a5b4fc; }
+
+.glow-purple {
+    background-color: rgba(15, 23, 42, 0.4);
+    border-color: rgba(168, 85, 247, 0.4);
+}
+
+.glow-purple .res-title { color: #c084fc; }
+.glow-purple .res-val { color: #e9d5ff; }
+
+/* Reset de setinhas nativas em inputs numéricos */
+input::-webkit-outer-spin-button, input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Animações */
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .5; }
+}
+.sidebar, .main-content, .sidebar .nav-text, .sidebar .brand-title {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
